@@ -1,0 +1,26 @@
+$kind: http-request
+url: "{{correctional_url}}/inmates"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_court}}
+body:
+  type: json
+  content: |-
+    {
+      "national_id": "8001015800083",
+      "full_name": "Sipho Dlamini",
+      "court_case_id": "{{court_case2}}",
+      "admission_type": "REMAND",
+      "facility": "Matsapha Correctional Centre"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set("court_case2", "CRT-T2-" + Date.now());
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", () => pm.response.to.have.status(201));
+      pm.collectionVariables.set("inmate_id2", pm.response.json().inmate_id);
+    language: text/javascript
+order: 8000

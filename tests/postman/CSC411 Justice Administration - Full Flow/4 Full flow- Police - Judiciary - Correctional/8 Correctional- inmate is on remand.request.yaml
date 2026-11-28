@@ -1,0 +1,15 @@
+$kind: http-request
+name: "8 Correctional: inmate is on remand"
+url: "{{correctional_url}}/inmates/{{flow_inmate}}"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_correctional}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("status REMAND", () => pm.expect(pm.response.json().status === "REMAND").to.be.true);
+      pm.test("court case matches", () => pm.expect(pm.response.json().court_case_id === pm.collectionVariables.get("flow_court_case")).to.be.true);
+    language: text/javascript
+order: 8000

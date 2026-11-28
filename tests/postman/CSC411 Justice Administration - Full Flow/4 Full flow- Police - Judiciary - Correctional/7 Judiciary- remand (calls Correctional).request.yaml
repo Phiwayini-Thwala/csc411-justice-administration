@@ -1,0 +1,24 @@
+$kind: http-request
+name: "7 Judiciary: remand (calls Correctional)"
+url: "{{judiciary_url}}/court-cases/{{flow_court_case}}/remand"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_court}}
+body:
+  type: json
+  content: |-
+    {
+      "reason": "Risk of absconding",
+      "facility": "Matsapha Correctional Centre",
+      "next_hearing_date": "2026-11-09T09:00:00"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("status ON_REMAND", () => pm.expect(pm.response.json().status === "ON_REMAND").to.be.true);
+      pm.test("inmate_id stored", () => pm.expect(pm.response.json().inmate_id).to.be.true);
+      pm.collectionVariables.set("flow_inmate", pm.response.json().inmate_id);
+    language: text/javascript
+order: 7000

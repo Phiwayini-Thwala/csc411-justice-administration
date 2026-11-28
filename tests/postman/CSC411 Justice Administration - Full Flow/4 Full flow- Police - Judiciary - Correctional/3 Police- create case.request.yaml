@@ -1,0 +1,22 @@
+$kind: http-request
+name: "3 Police: create case"
+url: "{{police_url}}/cases"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_police}}
+body:
+  type: json
+  content: |-
+    {
+      "arrest_id": "{{arrest_id}}",
+      "summary": "Theft of goods"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", () => pm.response.to.have.status(201));
+      pm.test("case is OPEN", () => pm.expect(pm.response.json().status === "OPEN").to.be.true);
+      pm.collectionVariables.set("case_id", pm.response.json().case_id);
+    language: text/javascript
+order: 3000

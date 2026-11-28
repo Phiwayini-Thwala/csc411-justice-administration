@@ -1,0 +1,14 @@
+$kind: http-request
+name: Unknown inmate -> 404
+url: "{{correctional_url}}/inmates/INM-9999"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_correctional}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 404", () => pm.response.to.have.status(404));
+      pm.test("Error body is {error, message}", () => { const j = pm.response.json(); pm.expect(j).to.have.property("error"); pm.expect(j).to.have.property("message"); });
+    language: text/javascript
+order: 5000

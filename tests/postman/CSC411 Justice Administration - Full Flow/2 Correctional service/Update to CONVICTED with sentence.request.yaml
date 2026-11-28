@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{correctional_url}}/inmates/{{inmate_id}}/status"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_court}}
+body:
+  type: json
+  content: |-
+    {
+      "status": "CONVICTED",
+      "sentence_months": 18
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("status CONVICTED", () => pm.expect(pm.response.json().status === "CONVICTED").to.be.true);
+      pm.test("sentence is 18", () => pm.expect(pm.response.json().sentence_months === 18).to.be.true);
+    language: text/javascript
+order: 4000

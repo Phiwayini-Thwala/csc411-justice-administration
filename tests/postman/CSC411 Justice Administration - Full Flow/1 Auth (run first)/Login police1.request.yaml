@@ -1,0 +1,20 @@
+$kind: http-request
+url: "{{correctional_url}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+      "username": "police1",
+      "password": "{{password}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("Token returned", () => pm.expect(pm.response.json().access_token).to.be.a("string"));
+      pm.collectionVariables.set("tok_police", pm.response.json().access_token);
+    language: text/javascript
+order: 3000

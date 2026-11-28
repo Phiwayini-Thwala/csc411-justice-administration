@@ -1,0 +1,23 @@
+$kind: http-request
+name: "2 Police: record arrest"
+url: "{{police_url}}/arrests"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_police}}
+body:
+  type: json
+  content: |-
+    {
+      "suspect_id": "{{suspect_id}}",
+      "arrest_date": "2026-10-20T09:00:00",
+      "location": "Manzini Central",
+      "arresting_officer": "Insp. Dlamini"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", () => pm.response.to.have.status(201));
+      pm.collectionVariables.set("arrest_id", pm.response.json().arrest_id);
+    language: text/javascript
+order: 2000

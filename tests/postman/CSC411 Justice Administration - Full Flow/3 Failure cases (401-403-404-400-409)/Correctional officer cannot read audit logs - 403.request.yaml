@@ -1,0 +1,14 @@
+$kind: http-request
+name: Correctional officer cannot read audit logs -> 403
+url: "{{correctional_url}}/audit-logs"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_correctional}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 403", () => pm.response.to.have.status(403));
+      pm.test("Error body is {error, message}", () => { const j = pm.response.json(); pm.expect(j).to.have.property("error"); pm.expect(j).to.have.property("message"); });
+    language: text/javascript
+order: 4000

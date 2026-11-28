@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{correctional_url}}/inmates/{{inmate_id}}/transfer"
+method: PUT
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_correctional}}
+body:
+  type: json
+  content: |-
+    {
+      "new_facility": "Sidwashini Correctional Centre",
+      "reason": "Overcrowding"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("status TRANSFERRED", () => pm.expect(pm.response.json().status === "TRANSFERRED").to.be.true);
+      pm.test("history has 1 transfer", () => pm.expect(pm.response.json().transfers.length === 1).to.be.true);
+    language: text/javascript
+order: 5000

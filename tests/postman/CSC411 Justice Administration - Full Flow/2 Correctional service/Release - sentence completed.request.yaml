@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{correctional_url}}/inmates/{{inmate_id}}/release"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_correctional}}
+body:
+  type: json
+  content: |-
+    {
+      "reason": "SENTENCE_COMPLETED",
+      "notes": "Sentence served"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("status RELEASED", () => pm.expect(pm.response.json().status === "RELEASED").to.be.true);
+      pm.test("released_at set", () => pm.expect(pm.response.json().released_at !== null).to.be.true);
+    language: text/javascript
+order: 6000

@@ -1,0 +1,4 @@
+$kind: collection
+name: "4 Full flow: Police > Judiciary > Correctional"
+description: Needs all three services running
+order: 4000

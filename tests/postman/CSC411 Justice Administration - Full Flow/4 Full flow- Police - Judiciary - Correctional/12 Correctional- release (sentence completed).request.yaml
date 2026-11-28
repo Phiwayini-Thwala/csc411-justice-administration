@@ -1,0 +1,20 @@
+$kind: http-request
+name: "12 Correctional: release (sentence completed)"
+url: "{{correctional_url}}/inmates/{{flow_inmate}}/release"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_correctional}}
+body:
+  type: json
+  content: |-
+    {
+      "reason": "SENTENCE_COMPLETED"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("status RELEASED", () => pm.expect(pm.response.json().status === "RELEASED").to.be.true);
+    language: text/javascript
+order: 12000

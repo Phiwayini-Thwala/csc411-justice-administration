@@ -1,0 +1,27 @@
+$kind: http-request
+name: "1 Police: register suspect"
+url: "{{police_url}}/suspects"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_police}}
+body:
+  type: json
+  content: |-
+    {
+      "full_name": "Sipho Dlamini",
+      "national_id": "{{national_id}}",
+      "date_of_birth": "1980-01-01",
+      "gender": "male",
+      "address": "Ngwane Park, Manzini"
+    }
+scripts:
+  - type: beforeRequest
+    code: pm.collectionVariables.set("national_id", String(Date.now()).padStart(13, "8"));
+    language: text/javascript
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 201", () => pm.response.to.have.status(201));
+      pm.collectionVariables.set("suspect_id", pm.response.json().suspect_id);
+    language: text/javascript
+order: 1000

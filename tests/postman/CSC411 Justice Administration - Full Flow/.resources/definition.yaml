@@ -1,0 +1,7 @@
+$kind: collection
+description: Run with the Collection Runner. Folders 1-3 only need the Correctional service (8003). Folder 4 needs Police (8001), Judiciary (8002) and Correctional (8003) running with the same JWT_SECRET.
+variables:
+  correctional_url: http://localhost:8003
+  police_url: http://localhost:8001
+  judiciary_url: http://localhost:8002
+  password: Passw0rd!

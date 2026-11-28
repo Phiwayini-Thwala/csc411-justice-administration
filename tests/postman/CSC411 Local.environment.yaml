@@ -1,0 +1,10 @@
+name: CSC411 Local
+values:
+  - key: correctional_url
+    value: 'http://localhost:8003'
+  - key: police_url
+    value: 'http://localhost:8001'
+  - key: judiciary_url
+    value: 'http://localhost:8002'
+  - key: password
+    value: Passw0rd!

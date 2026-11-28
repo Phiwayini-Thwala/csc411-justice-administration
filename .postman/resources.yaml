@@ -1,0 +1,18 @@
+# Use this workspace to collaborate
+workspace:
+  id: c2485e44-7407-45ae-8f0f-babee818024d
+
+localResources:
+  collections:
+    - ../tests/postman/CSC411_Justice_Flow.postman_collection.json
+    - ../tests/postman/CSC411 Justice Administration - Full Flow
+  environments:
+    - ../tests/postman/CSC411 Local.environment.yaml
+  specs:
+    - ../docs/api-contract/openapi.yaml
+
+# Each entry here maps a local resource to one or more corresponding objects in Postman Cloud
+
+cloudResources:
+  collections:
+    ../tests/postman/CSC411 Justice Administration - Full Flow: 2888a4f5-7166-4d82-a543-b09784fbc11f

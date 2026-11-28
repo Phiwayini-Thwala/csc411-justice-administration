@@ -1,0 +1,21 @@
+$kind: http-request
+name: "9 Judiciary: verdict GUILTY, imprisonment (calls Correctional)"
+url: "{{judiciary_url}}/court-cases/{{flow_court_case}}/verdict"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_court}}
+body:
+  type: json
+  content: |-
+    {
+      "verdict": "GUILTY",
+      "sentence_type": "IMPRISONMENT",
+      "sentence_months": 12,
+      "facility": "Matsapha Correctional Centre"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 9000

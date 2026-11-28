@@ -1,0 +1,20 @@
+$kind: http-request
+name: "6 Judiciary: schedule hearing"
+url: "{{judiciary_url}}/court-cases/{{flow_court_case}}/hearings"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_court}}
+body:
+  type: json
+  content: |-
+    {
+      "hearing_date": "2026-11-02T09:00:00",
+      "court_name": "Manzini Magistrate Court",
+      "presiding_officer": "Magistrate Simelane"
+    }
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 201", () => pm.response.to.have.status(201));
+    language: text/javascript
+order: 6000

@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{correctional_url}}/audit-logs"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_admin}}
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 200", () => pm.response.to.have.status(200));
+      pm.test("audit entries exist", () => pm.expect(pm.response.json().length > 0).to.be.true);
+      pm.test("entry has required fields", () => pm.expect(["time","username","role","action","record_id"].every(k => k in pm.response.json()[0])).to.be.true);
+    language: text/javascript
+order: 10000

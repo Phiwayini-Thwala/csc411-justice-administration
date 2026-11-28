@@ -1,0 +1,20 @@
+$kind: http-request
+name: Missing required field -> 400
+url: "{{correctional_url}}/inmates"
+method: POST
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_court}}
+body:
+  type: json
+  content: |-
+    {
+      "national_id": "1"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 400", () => pm.response.to.have.status(400));
+      pm.test("Error body is {error, message}", () => { const j = pm.response.json(); pm.expect(j).to.have.property("error"); pm.expect(j).to.have.property("message"); });
+    language: text/javascript
+order: 6000

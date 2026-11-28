@@ -1,0 +1,13 @@
+$kind: http-request
+name: No token -> 401
+url: "{{correctional_url}}/inmates/INM-0001"
+method: GET
+headers:
+  Content-Type: application/json
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test("Status is 401", () => pm.response.to.have.status(401));
+      pm.test("Error body is {error, message}", () => { const j = pm.response.json(); pm.expect(j).to.have.property("error"); pm.expect(j).to.have.property("message"); });
+    language: text/javascript
+order: 1000

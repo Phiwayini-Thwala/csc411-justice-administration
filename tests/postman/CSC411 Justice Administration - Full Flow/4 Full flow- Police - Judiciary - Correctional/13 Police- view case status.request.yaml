@@ -1,0 +1,12 @@
+$kind: http-request
+name: "13 Police: view case status"
+url: "{{police_url}}/cases/{{case_id}}"
+method: GET
+headers:
+  Content-Type: application/json
+  Authorization: Bearer {{tok_police}}
+scripts:
+  - type: afterResponse
+    code: pm.test("Status is 200", () => pm.response.to.have.status(200));
+    language: text/javascript
+order: 13000
